@@ -93,55 +93,52 @@ function App() {
   return (
     <div className="App">
       <div className="player-container">
-        <audio
-          ref={audioRef}
-          src={currentTrackData?.file}
-          preload="metadata"
-        />
-        
-        <div className="album-art">
-          <div className="album-art-pattern"></div>
-          {/* <div className="album-art-logo"></div> */}
+        <audio ref={audioRef} src={currentTrackData?.file} preload="metadata" />
+
+        <div className="now-section">
+          <div className="album-art">
+            <div className="album-art-pattern"></div>
+            {/* <div className="album-art-logo"></div> */}
+          </div>
+
+          <div className="track-info">
+            <div className="track-name">{currentTrackData?.name}</div>
+            <div className="artist-name">범람</div>
+          </div>
+
+          <div className="controls">
+            <button className="control-btn prev-btn" onClick={handlePrevious}>
+              <IoPlayBack />
+            </button>
+            <button className="play-pause-btn" onClick={handlePlayPause}>
+              {isPlaying ? <IoPause /> : <IoPlay />}
+            </button>
+            <button className="control-btn next-btn" onClick={handleNext}>
+              <IoPlayForward />
+            </button>
+          </div>
         </div>
 
-        <div className="track-info">
-          <div className="track-name">{currentTrackData?.name}</div>
-          <div className="artist-name">범람</div>
-        </div>
-
-        <div className="controls">
-          <button className="control-btn prev-btn" onClick={handlePrevious}>
-            <IoPlayBack />
-          </button>
-          <button className="play-pause-btn" onClick={handlePlayPause}>
-            {isPlaying ? <IoPause  /> : <IoPlay />}
-          </button>
-          <button className="control-btn next-btn" onClick={handleNext}>
-            <IoPlayForward />
-          </button>
-        </div>
-
-        <div className="playlist">
-          <div className="playlist-title"></div>
-          <div className="playlist-list">
-            {tracks.map((track) => {
-              const isActive = track.id === currentTrack;
-              return (
-                <button
-                  key={track.id}
-                  className={`playlist-item ${isActive ? 'active' : ''}`}
-                  onClick={() => handleTrackChange(track.id)}
-                >
-                  <div className="playlist-left">
-                    <div className="playlist-number">{String(track.id).padStart(2, '0')}</div>
-                    <div className="playlist-name">{track.name}</div>
-                  </div>
-                  {/* <div className="playlist-right">
-                    {isActive && isPlaying ? <IoPause className="playlist-icon" /> : <IoPlay className="playlist-icon" />}
-                  </div> */}
-                </button>
-              );
-            })}
+        <div className="list-section">
+          <div className="playlist">
+            <div className="playlist-title"></div>
+            <div className="playlist-list">
+              {tracks.map((track) => {
+                const isActive = track.id === currentTrack;
+                return (
+                  <button
+                    key={track.id}
+                    className={`playlist-item ${isActive ? 'active' : ''}`}
+                    onClick={() => handleTrackChange(track.id)}
+                  >
+                    <div className="playlist-left">
+                      <div className="playlist-number">{String(track.id).padStart(2, '0')}</div>
+                      <div className="playlist-name">{track.name}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
