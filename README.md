@@ -1,3 +1,25 @@
+# 앨범 플레이어 웹사이트
+
+앨범을 들을 수 있는 음악 플레이어 웹사이트입니다. 접속 시 자동으로 1번 트랙이 재생됩니다.
+
+## 오디오 파일 준비
+
+`public` 폴더에 다음 파일들을 넣어주세요:
+- `track1.mp3` (1번 트랙)
+- `track2.mp3` (2번 트랙)  
+- `track3.mp3` (3번 트랙)
+
+트랙이 더 많거나 파일명이 다른 경우, `src/App.js` 파일의 `tracks` 배열을 수정하세요.
+
+## 실행 방법
+
+### `npm start`
+
+개발 모드로 앱을 실행합니다.\
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 확인하세요.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
